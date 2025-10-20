@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Clone - RichConcepts</title>
+    <link rel="shortcut icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="tetris.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../index.html" class="back-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Portfolio
+            </a>
+            <h1>TETRIS</h1>
+        </header>
+
+        <div class="game-wrapper">
+            <div class="game-board-container">
+                <canvas id="tetris" width="240" height="400"></canvas>
+                <div id="game-over" class="game-over hidden">
+                    <div class="game-over-content">
+                        <h2>Game Over</h2>
+                        <p class="final-score">Score: <span id="final-score">0</span></p>
+                        <button id="restart-btn" class="btn">Play Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="info-card">
+                    <h3>Next Piece</h3>
+                    <canvas id="next-piece" width="100" height="100"></canvas>
+                </div>
+
+                <div class="info-card">
+                    <h3>Score</h3>
+                    <p class="score-value" id="score">0</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Level</h3>
+                    <p class="score-value" id="level">1</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Lines</h3>
+                    <p class="score-value" id="lines">0</p>
+                </div>
+
+                <div class="controls-card">
+                    <h3>Controls</h3>
+                    <div class="controls-list">
+                        <div class="control-item">
+                            <span class="key">←→</span>
+                            <span>Move</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↓</span>
+                            <span>Soft Drop</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">↑</span>
+                            <span>Rotate</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">Space</span>
+                            <span>Hard Drop</span>
+                        </div>
+                        <div class="control-item">
+                            <span class="key">P</span>
+                            <span>Pause</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="btn btn-primary">Start Game</button>
+                <button id="pause-btn" class="btn btn-secondary hidden">Pause</button>
+            </div>
+        </div>
+
+        <div class="mobile-controls">
+            <div class="mobile-controls-row">
+                <button id="mobile-rotate" class="mobile-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                    </svg>
+                </button>
+                <button id="mobile-drop" class="mobile-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 10l5 5 5-5z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="mobile-controls-row">
+                <button id="mobile-left" class="mobile-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </button>
+                <button id="mobile-down" class="mobile-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M7 10l5 5 5-5z"/>
+                    </svg>
+                </button>
+                <button id="mobile-right" class="mobile-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="tetris.js"></script>
+</body>
+</html>
